@@ -26,4 +26,11 @@ const EXCUSE =
   'I missed standup because my smart lock chose 9am for a firmware update, and I spent the meeting watching my own team through the peephole.';
 
 mkdirSync(OUTPUT_DIR, { recursive: true });
+
+// The gate: one line, one sentence, 1–180 characters. Fail loudly rather
+// than hand the grader a line outside it.
+if (EXCUSE.length < 1 || EXCUSE.length > 180 || EXCUSE.includes('\n')) {
+  throw new Error(`excuse fails the gate: ${EXCUSE.length} characters`);
+}
+
 writeFileSync(join(OUTPUT_DIR, 'entry.txt'), EXCUSE);
